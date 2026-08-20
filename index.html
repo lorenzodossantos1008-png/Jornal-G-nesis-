@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jornal Gênesis | Edição Especial EJA</title>
+
+<style>
+
+:root {
+    --preto: #171717;
+    --papel: #f7f4ec;
+    --branco: #ffffff;
+    --dourado: #c49a2c;
+    --cinza: #686868;
+    --linha: #cfc9bb;
+    --vermelho: #8d2424;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--papel);
+    color: var(--preto);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+/* BARRA SUPERIOR */
+
+.topline {
+    height: 6px;
+    background: var(--dourado);
+}
+
+/* CABEÇALHO */
+
+header {
+    background: var(--preto);
+    color: white;
+    text-align: center;
+    padding: 30px 15px 22px;
+}
+
+.masthead {
+    font-size: clamp(42px, 8vw, 85px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.submast {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #ddd;
+    margin-top: 12px;
+}
+
+/* DATA */
+
+.datebar {
+    background: white;
+    border-bottom: 1px solid var(--linha);
+    border-top: 1px solid #333;
+    padding: 9px;
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* MENU */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    background: #222;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    border-bottom: 3px solid var(--dourado);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    padding: 11px 15px;
+
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: var(--dourado);
+    color: #111;
+}
+
+/* CONTAINER */
+
+.wrap {
+    max-width: 1180px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+/* PEQUENOS TÍTULOS */
+
+.kicker,
+.tag {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--vermelho);
+    text-transform: uppercase;
+}
+
+/* MANCHETE */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.65fr 0.85fr;
+    gap: 25px;
+
+    border-bottom: 3px double #333;
+    padding-bottom: 25px;
+}
+
+.hero-main {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--linha);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 62px);
+    line-height: 1.02;
+    margin: 10px 0 16px;
+}
+
+.lead {
+    font-size: 20px;
+    color: #444;
+    line-height: 1.55;
+}
+
+.byline {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--cinza);
+    margin-top: 12px;
+}
+
+/* CHAMADAS */
+
+.hero-side {
+    border-top: 5px solid var(--dourado);
+    padding-top: 12px;
+}
+
+.hero-side h2 {
+    font-size: 27px;
+    line-height: 1.15;
+    margin: 7px 0;
+}
+
+.story {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+.story:last-child {
+    border-bottom: none;
+}
+
+/* TÍTULOS */
+
+.section-title {
+    font-size: 34px;
+    margin: 35px 0 15px;
+
+    border-bottom: 4px solid var(--preto);
+    padding-bottom: 8px;
+}
+
+/* TEXTO EM COLUNAS */
+
+.columns {
+    column-count: 2;
+    column-gap: 35px;
+}
+
+.columns p {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+/* LETRA GRANDE */
+
+.dropcap:first-letter {
+    font-size: 58px;
+    float: left;
+    line-height: 0.8;
+    padding: 7px 8px 0 0;
+    font-weight: bold;
+}
+
+/* CARTÕES */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--linha);
+    padding: 21px;
+}
+
+.card h3 {
+    font-size: 24px;
+    line-height: 1.15;
+    margin: 8px 0 10px;
+}
+
+.card p {
+    font-size: 15px;
+    color: #444;
+}
+
+/* DESTAQUES */
+
+.factbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 1px;
+    background: #222;
+
+    margin: 28px 0;
+
+    color: white;
+}
+
+.fact {
+    padding: 20px;
+    text-align: center;
+}
+
+.fact strong {
+    display: block;
+    font-size: 30px;
+    color: #e0bd5c;
+}
+
+.fact span {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+/* LINHA DO TEMPO */
+
+.timeline {
+    border-left: 4px solid var(--dourado);
+    margin: 20px 0 5px;
+    padding-left: 22px;
+}
+
+.timeline article {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.timeline article::before {
+    content: "";
+
+    width: 12px;
+    height: 12px;
+
+    background: var(--dourado);
+    border-radius: 50%;
+
+    position: absolute;
+
+    left: -30px;
+    top: 7px;
+}
+
+.timeline h3 {
+    font-size: 21px;
+}
+
+/* DUAS COLUNAS */
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+/* CITAÇÃO */
+
+.quote {
+    margin: 28px 0;
+
+    background: #111;
+    color: white;
+
+    padding: 30px;
+
+    border-left: 7px solid var(--dourado);
+
+    font-size: 24px;
+    font-style: italic;
+
+    text-align: center;
+}
+
+/* ENTREVISTA */
+
+.interview {
+    background: white;
+    border: 1px solid var(--linha);
+    padding: 25px;
+}
+
+.qa {
+    margin: 20px 0;
+}
+
+.qa strong {
+    display: block;
+
+    font-size: 18px;
+    color: var(--vermelho);
+
+    margin-bottom: 5px;
+}
+
+/* EDITORIAL */
+
+.editorial {
+    background: #eee8d9;
+
+    border: 1px solid var(--linha);
+
+    padding: 28px;
+}
+
+.editorial h2 {
+    font-size: 31px;
+    margin-bottom: 10px;
+}
+
+/* DESTAQUE */
+
+.highlight {
+    background: white;
+
+    border: 2px solid var(--preto);
+
+    padding: 23px;
+
+    margin-top: 20px;
+}
+
+.highlight h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+/* LISTA */
+
+.list {
+    padding-left: 22px;
+}
+
+.list li {
+    margin-bottom: 10px;
+}
+
+/* CRÉDITOS */
+
+.credits {
+    background: var(--dourado);
+
+    padding: 30px;
+
+    text-align: center;
+
+    margin-top: 35px;
+}
+
+.credits h2 {
+    font-size: 30px;
+}
+
+.names {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #111;
+
+    color: #bbb;
+
+    text-align: center;
+
+    padding: 27px 15px;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+
+    margin-top: 30px;
+}
+
+/* CELULAR */
+
+@media (max-width: 850px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .factbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .columns {
+        column-count: 1;
+    }
+
+    nav a {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-main {
+        padding: 21px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .lead {
+        font-size: 17px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .quote {
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<!-- CABEÇALHO -->
+
+<header>
+
+    <div class="masthead">
+        JORNAL GÊNESIS
+    </div>
+
+    <div class="submast">
+        INFORMAÇÃO • EDUCAÇÃO • CIDADANIA
+    </div>
+
+</header>
+
+<div class="datebar">
+
+    EDIÇÃO ESPECIAL • EDUCAÇÃO DE JOVENS E ADULTOS • 2026
+
+</div>
+
+<!-- MENU -->
+
+<nav>
+
+    <a href="#capa">Capa</a>
+    <a href="videos.html">Vídeos</a>
+    <a href="#eja">O que é a EJA?</a>
+
+    <a href="#historia">História</a>
+
+    <a href="#funcionamento">Como funciona</a>
+
+    <a href="#importancia">Importância</a>
+
+    <a href="#curiosidades">Curiosidades</a>
+
+    <a href="#equipe">Equipe</a>
+
+</nav>
+
+<main class="wrap" id="capa">
+
+<!-- MANCHETE -->
+
+<section class="hero">
+
+    <article class="hero-main">
+
+        <div class="kicker">
+            MANCHETE
+        </div>
+
+        <h1>
+            EJA: educação que transforma histórias e abre caminhos para o futuro
+        </h1>
+
+        <p class="lead">
+
+            A Educação de Jovens e Adultos representa uma oportunidade para quem precisou interromper os estudos e deseja voltar à escola, ampliar seus conhecimentos e construir novos projetos de vida.
+
+        </p>
+
+        <p class="byline">
+
+            Jornal Gênesis • Especial EJA • Trabalho escolar do 9º ano
+
+        </p>
+
+    </article>
+
+
+    <aside class="hero-side">
+
+        <div class="kicker">
+            NESTA EDIÇÃO
+        </div>
+
+        <article class="story">
+
+            <h2>
+                Quem pode estudar na EJA?
+            </h2>
+
+            <p>
+                Entenda para quem essa modalidade de ensino é destinada.
+            </p>
+
+        </article>
+
+
+        <article class="story">
+
+            <h2>
+                Da alfabetização à conclusão
+            </h2>
+
+            <p>
+                Conheça as possibilidades de continuidade dos estudos.
+            </p>
+
+        </article>
+
+
+        <article class="story">
+
+            <h2>
+                Educação e cidadania
+            </h2>
+
+            <p>
+                Voltar à escola também pode ampliar oportunidades.
+            </p>
+
+        </article>
+
+    </aside>
+
+</section>
+
+
+<!-- O QUE É EJA -->
+
+<section id="eja">
+
+    <h2 class="section-title">
+        O que é a EJA?
+    </h2>
+
+    <div class="columns">
+
+        <p class="dropcap">
+
+            A Educação de Jovens e Adultos, conhecida pela sigla EJA, é uma modalidade da educação básica voltada a pessoas que não tiveram acesso ou não puderam concluir os estudos na idade considerada regular.
+
+        </p>
+
+        <p>
+
+            A proposta da EJA é oferecer uma oportunidade de continuidade da formação escolar, considerando a realidade, os conhecimentos e as experiências dos estudantes.
+
+        </p>
+
+        <p>
+
+            As aulas podem envolver diferentes áreas do conhecimento e são organizadas para atender estudantes com trajetórias escolares diversas.
+
+        </p>
+
+        <p>
+
+            Mais do que recuperar conteúdos, a EJA pode representar uma nova etapa na vida de quem deseja continuar aprendendo e alcançar novos objetivos.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- DESTAQUES -->
+
+<div class="factbar">
+
+    <div class="fact">
+
+        <strong>📚</strong>
+
+        <span>
+            Aprendizagem ao longo da vida
+        </span>
+
+    </div>
+
+
+    <div class="fact">
+
+        <strong>🎓</strong>
+
+        <span>
+            Continuidade dos estudos
+        </span>
+
+    </div>
+
+
+    <div class="fact">
+
+        <strong>💼</strong>
+
+        <span>
+            Novas possibilidades profissionais
+        </span>
+
+    </div>
+
+
+    <div class="fact">
+
+        <strong>🤝</strong>
+
+        <span>
+            Participação social
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- HISTÓRIA -->
+
+<section id="historia">
+
+    <h2 class="section-title">
+        Uma breve história da educação de adultos no Brasil
+    </h2>
+
+    <div class="timeline">
+
+        <article>
+
+            <h3>
+                Educação como direito
+            </h3>
+
+            <p>
+
+                Ao longo da história brasileira, diferentes iniciativas buscaram ampliar a alfabetização e o acesso à escola para pessoas que estavam fora do sistema educacional.
+
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <h3>
+                Paulo Freire e a alfabetização
+            </h3>
+
+            <p>
+
+                O educador Paulo Freire teve grande influência nas discussões sobre alfabetização de adultos, defendendo uma educação ligada à realidade dos estudantes, ao diálogo e à reflexão crítica.
+
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <h3>
+                Constituição de 1988
+            </h3>
+
+            <p>
+
+                A Constituição Federal consolidou a educação como direito de todos e dever do Estado e da família, fortalecendo a busca pela ampliação do acesso à educação.
+
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <h3>
+                Diretrizes da educação brasileira
+            </h3>
+
+            <p>
+
+                A legislação educacional brasileira passou a reconhecer e organizar a Educação de Jovens e Adultos como parte da educação básica.
+
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- FUNCIONAMENTO -->
+
+<section id="funcionamento">
+
+    <h2 class="section-title">
+        Como funciona a EJA?
+    </h2>
+
+    <div class="grid">
+
+        <article class="card">
+
+            <div class="tag">
+                01 • ACESSO
+            </div>
+
+            <h3>
+                Entrada na modalidade
+            </h3>
+
+            <p>
+
+                O estudante procura uma instituição que ofereça EJA e verifica as regras de matrícula, documentação e idade mínima estabelecidas para a etapa desejada.
+
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="tag">
+                02 • ESTUDOS
+            </div>
+
+            <h3>
+                Aprendizagem
+            </h3>
+
+            <p>
+
+                As atividades trabalham conhecimentos e competências da educação básica, com organização adequada ao público jovem e adulto.
+
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="tag">
+                03 • CONCLUSÃO
+            </div>
+
+            <h3>
+                Avanço escolar
+            </h3>
+
+            <p>
+
+                Ao cumprir os requisitos da instituição e concluir a etapa correspondente, o estudante pode seguir para outras etapas de formação.
+
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- MERCADO DE TRABALHO -->
+
+<section>
+
+    <h2 class="section-title">
+        EJA e mercado de trabalho
+    </h2>
+
+    <div class="two">
+
+        <div>
+
+            <p>
+
+                A escolarização pode fazer diferença na vida profissional. A conclusão de etapas da educação básica é frequentemente exigida em processos seletivos e pode ajudar o estudante a buscar novas oportunidades.
+
+            </p>
+
+            <p>
+
+                Além do certificado, a escola desenvolve conhecimentos de leitura, escrita, matemática, ciências, história, tecnologia e outras áreas úteis para a vida cotidiana.
+
+            </p>
+
+        </div>
+
+
+        <div class="highlight">
+
+            <h3>
+                Educação não tem prazo de validade
+            </h3>
+
+            <p>
+
+                Retomar os estudos pode ser o primeiro passo para novos planos: uma formação profissional, um curso técnico, uma graduação ou a realização de um objetivo pessoal.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- IMPORTÂNCIA -->
+
+<section id="importancia">
+
+    <h2 class="section-title">
+        Por que a EJA é importante?
+    </h2>
+
+    <div class="grid">
+
+        <article class="card">
+
+            <div class="tag">
+                INCLUSÃO
+            </div>
+
+            <h3>
+                Combate à desigualdade educacional
+            </h3>
+
+            <p>
+
+                A EJA ajuda a ampliar o acesso à educação para pessoas que tiveram sua trajetória escolar interrompida.
+
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="tag">
+                AUTONOMIA
+            </div>
+
+            <h3>
+                Mais confiança para o cotidiano
+            </h3>
+
+            <p>
+
+                O conhecimento pode ajudar em situações do dia a dia, como leitura de documentos, organização financeira e uso de informações.
+
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="tag">
+                CIDADANIA
+            </div>
+
+            <h3>
+                Participação na sociedade
+            </h3>
+
+            <p>
+
+                A educação contribui para que as pessoas compreendam melhor seus direitos, deveres e o funcionamento da sociedade.
+
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- FRASE -->
+
+<div class="quote">
+
+    “A educação pode ser uma ponte entre o que uma pessoa viveu e aquilo que ela ainda deseja construir.”
+
+</div>
+
+
+<!-- DESAFIOS -->
+
+<section>
+
+    <h2 class="section-title">
+        Desafios enfrentados pelos estudantes
+    </h2>
+
+    <div class="two">
+
+        <div class="card">
+
+            <h3>
+                Nem sempre é fácil voltar
+            </h3>
+
+            <p>
+
+                Muitos estudantes precisam conciliar escola com trabalho, família e outras responsabilidades. Por isso, manter a rotina de estudos pode ser um desafio.
+
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                Persistência faz diferença
+            </h3>
+
+            <p>
+
+                O apoio da escola, dos professores, da família e da comunidade pode ajudar o estudante a permanecer na escola e avançar em sua formação.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CURIOSIDADES -->
+
+<section id="curiosidades">
+
+    <h2 class="section-title">
+        Curiosidades sobre a EJA
+    </h2>
+
+    <div class="grid">
+
+        <article class="card">
+
+            <div class="tag">
+                CURIOSIDADE 1
+            </div>
+
+            <h3>
+                Não é “escola só para idosos”
+            </h3>
+
+            <p>
+
+                A EJA atende jovens e adultos que não concluíram a educação básica na idade regular, de acordo com as regras de cada etapa.
+
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="tag">
+                CURIOSIDADE 2
+            </div>
+
+            <h3>
+                Experiência também ensina
+            </h3>
+
+            <p>
+
+                As vivências dos estudantes podem ser consideradas no processo educativo, tornando as discussões mais próximas da realidade.
+
+            </p>
+
+        </article>
+
+
+        <article class="card">
+
+            <div class="tag">
+                CURIOSIDADE 3
+            </div>
+
+            <h3>
+                Existem diferentes etapas
+            </h3>
+
+            <p>
+
+                A oferta pode abranger diferentes níveis da educação básica, conforme a organização dos sistemas de ensino.
+
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ENTREVISTA -->
+
+<section>
+
+    <h2 class="section-title">
+        Entrevista especial — Perguntas e respostas
+    </h2>
+
+    <div class="interview">
+
+        <div class="qa">
+
+            <strong>
+                Por que alguém decide voltar a estudar?
+            </strong>
+
+            <p>
+
+                Os motivos são variados: conseguir melhores oportunidades de trabalho, concluir uma meta pessoal, continuar os estudos ou realizar o sonho de terminar a escola.
+
+            </p>
+
+        </div>
+
+
+        <div class="qa">
+
+            <strong>
+                A idade impede uma pessoa de aprender?
+            </strong>
+
+            <p>
+
+                Não. Pessoas podem aprender em diferentes fases da vida. A EJA cria oportunidades para quem deseja continuar sua formação.
+
+            </p>
+
+        </div>
+
+
+        <div class="qa">
+
+            <strong>
+                Qual é a principal mensagem da EJA?
+            </strong>
+
+            <p>
+
+                Uma trajetória escolar interrompida não precisa significar o fim dos estudos. É possível retomar a caminhada e construir novos objetivos.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDITORIAL -->
+
+<section>
+
+    <h2 class="section-title">
+        Editorial do Jornal Gênesis
+    </h2>
+
+    <div class="editorial">
+
+        <h2>
+            Educação é oportunidade
+        </h2>
+
+        <p>
+
+            Falar sobre a EJA é falar sobre pessoas, sonhos e novas oportunidades. Cada estudante possui uma história diferente, e a escola pode ser um espaço para transformar essa história em novos caminhos.
+
+        </p>
+
+        <p style="margin-top:12px">
+
+            Com esta edição especial, nosso grupo buscou mostrar que a Educação de Jovens e Adultos é importante não apenas para a formação escolar, mas também para a cidadania e para a construção de uma sociedade com mais oportunidades.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FONTES -->
+
+<section>
+
+    <h2 class="section-title">
+        Fontes para pesquisa
+    </h2>
+
+    <ul class="list">
+
+        <li>
+            Constituição Federal de 1988 — direito à educação.
+        </li>
+
+        <li>
+            Lei de Diretrizes e Bases da Educação Nacional (LDB).
+        </li>
+
+        <li>
+            Materiais institucionais sobre Educação de Jovens e Adultos.
+        </li>
+
+        <li>
+            Obras e estudos relacionados à educação de Paulo Freire.
+        </li>
+
+    </ul>
+
+    <p style="margin-top:12px;color:#686868;font-family:Arial,sans-serif;font-size:13px">
+
+        Conteúdo elaborado para fins educacionais e apresentação escolar.
+
+    </p>
+
+</section>
+
+
+<!-- EQUIPE -->
+
+<section class="credits" id="equipe">
+
+    <h2>
+        EXPEDIENTE
+    </h2>
+
+    <p>
+        Trabalho realizado pelos alunos:
+    </p>
+
+    <div class="names">
+        Lorenzo • Pedro • Matheus • Samuel • Emanuel
+    </div>
+
+    <p>
+        <strong>
+            9º ano • Colégio Gênesis
+        </strong>
+    </p>
+
+    <p style="margin-top:10px">
+
+        Tema: Educação de Jovens e Adultos — EJA
+
+    </p>
+
+</section>
+
+</main>
+
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    <p>
+        <strong>
+            JORNAL GÊNESIS
+        </strong>
+        • Edição Especial EJA • 2026
+    </p>
+
+    <p style="margin-top:5px">
+        Projeto escolar desenvolvido pelos alunos do 9º ano.
+    </p>
+
+</footer>
+
+</body>
+</html>
