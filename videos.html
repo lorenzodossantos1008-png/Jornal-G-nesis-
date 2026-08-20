@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornal Gênesis | Galeria de Vídeos - EJA</title>
+
+<style>
+:root {
+    --preto: #171717;
+    --papel: #f7f4ec;
+    --branco: #ffffff;
+    --dourado: #c49a2c;
+    --cinza: #686868;
+    --linha: #cfc9bb;
+    --vermelho: #8d2424;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--papel);
+    color: var(--preto);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+.topline {
+    height: 6px;
+    background: var(--dourado);
+}
+
+header {
+    background: var(--preto);
+    color: white;
+    text-align: center;
+    padding: 30px 15px 22px;
+}
+
+.masthead {
+    font-size: clamp(35px, 7vw, 75px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.submast {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #ddd;
+    margin-top: 12px;
+}
+
+.datebar {
+    background: white;
+    border-bottom: 1px solid var(--linha);
+    border-top: 1px solid #333;
+    padding: 9px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #222;
+    color: white;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--dourado);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 11px 15px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: var(--dourado);
+    color: #111;
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.section-title {
+    font-size: 34px;
+    margin: 25px 0 20px;
+    border-bottom: 4px solid var(--preto);
+    padding-bottom: 8px;
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.video-card {
+    background: white;
+    border: 1px solid var(--linha);
+    padding: 20px;
+}
+
+.video-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--preto);
+}
+
+.video-card p {
+    font-size: 15px;
+    color: #444;
+    margin-top: 12px;
+}
+
+/* CAIXA PARA O VÍDEO SE MANTER RESPONSIVO */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Proporção 16:9 */
+    height: 0;
+    background: #000;
+}
+
+.video-container iframe,
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+footer {
+    background: #111;
+    color: #bbb;
+    text-align: center;
+    padding: 27px 15px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin-top: 50px;
+}
+
+@media (max-width: 850px) {
+    .videos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<header>
+    <div class="masthead">JORNAL GÊNESIS</div>
+    <div class="submast">GALERIA DE VÍDEOS • EDIÇÃO ESPECIAL EJA</div>
+</header>
+
+<div class="datebar">
+    VÍDEOS E ENTREVISTAS • TRABALHO ESCOLAR • 2026
+</div>
+
+<nav>
+    <a href="index.html">← Voltar para a Capa</a>
+</nav>
+
+<main class="wrap">
+
+    <h2 class="section-title">Vídeos da Edição Especial</h2>
+    <p style="margin-bottom: 25px; font-size: 18px;">Acompanhe abaixo os registros audiovisuais, entrevistas e explicações preparados pelo nosso grupo sobre a Educação de Jovens e Adultos (EJA).</p>
+
+    <div class="videos-grid">
+
+        <!-- VÍDEO 1 (EXEMPLO COM YOUTUBE) -->
+        <article class="video-card">
+            <h3>Entrevista sobre a importância da EJA</h3>
+            <div class="video-container">
+                <!-- Substitua o link do src abaixo pelo link de incorporação (embed) do seu vídeo do YouTube -->
+                <iframe src="https://www.youtube.com/embed/SEU_CODIGO_DO_YOUTUBE_AQUI" allowfullscreen></iframe>
+            </div>
+            <p>Conversa detalhada sobre como a retomada dos estudos transforma o cotidiano e abre portas profissionais.</p>
+        </article>
+
+        <!-- VÍDEO 2 (EXEMPLO COM YOUTUBE) -->
+        <article class="video-card">
+            <h3>História e Evolução da EJA no Brasil</h3>
+            <div class="video-container">
+                <!-- Substitua o link do src abaixo pelo link de incorporação (embed) do seu vídeo do YouTube -->
+                <iframe src="https://www.youtube.com/embed/SEU_CODIGO_DO_YOUTUBE_AQUI" allowfullscreen></iframe>
+            </div>
+            <p>Um panorama histórico abordando desde as iniciativas iniciais de alfabetização até a consolidação dos direitos atuais.</p>
+        </article>
+
+    </div>
+
+</main>
+
+<footer>
+    <p><strong>JORNAL GÊNESIS</strong> • Edição Especial EJA • 2026</p>
+    <p style="margin-top:5px">Projeto escolar desenvolvido pelos alunos do 9º ano.</p>
+</footer>
+
+</body>
+</html>
