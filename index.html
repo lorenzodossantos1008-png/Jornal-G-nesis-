@@ -39,18 +39,15 @@ body {
 
 .topline {
     height: 6px;
-    background: var(--dourado);
+    background: #2196F3;
 }
 
 /* CABEÇALHO */
 
 header {
-    background: var(--preto);
+    background: #0B1F3A;
     color: white;
-    text-align: center;
-    padding: 30px 15px 22px;
 }
-
 .masthead {
     font-size: clamp(42px, 8vw, 85px);
     font-weight: 900;
@@ -85,20 +82,15 @@ header {
 /* MENU */
 
 nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-
-    background: #222;
+    background: #1565C0;
     color: white;
 
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
 
-    border-bottom: 3px solid var(--dourado);
+    border-bottom: 3px solid #90CAF9;
 }
-
 nav a {
     color: white;
     text-decoration: none;
@@ -113,10 +105,9 @@ nav a {
 }
 
 nav a:hover {
-    background: var(--dourado);
-    color: #111;
+    background: #90CAF9;
+    color: #0B1F3A;
 }
-
 /* CONTAINER */
 
 .wrap {
@@ -133,7 +124,7 @@ nav a:hover {
     font-weight: bold;
     font-size: 12px;
     letter-spacing: 1.5px;
-    color: var(--vermelho);
+    color: #1565C0;
     text-transform: uppercase;
 }
 
@@ -200,8 +191,7 @@ nav a:hover {
 .section-title {
     font-size: 34px;
     margin: 35px 0 15px;
-
-    border-bottom: 4px solid var(--preto);
+    border-bottom: 4px solid #1565C0;
     padding-bottom: 8px;
 }
 
@@ -286,27 +276,18 @@ nav a:hover {
 /* LINHA DO TEMPO */
 
 .timeline {
-    border-left: 4px solid var(--dourado);
+    border-left: 4px solid #2196F3;
     margin: 20px 0 5px;
     padding-left: 22px;
 }
 
-.timeline article {
-    margin-bottom: 24px;
-    position: relative;
-}
-
 .timeline article::before {
     content: "";
-
     width: 12px;
     height: 12px;
-
-    background: var(--dourado);
+    background: #2196F3;
     border-radius: 50%;
-
     position: absolute;
-
     left: -30px;
     top: 7px;
 }
@@ -326,18 +307,12 @@ nav a:hover {
 /* CITAÇÃO */
 
 .quote {
-    margin: 28px 0;
-
-    background: #111;
+    background: #0D47A1;
     color: white;
-
     padding: 30px;
-
-    border-left: 7px solid var(--dourado);
-
+    border-left: 7px solid #90CAF9;
     font-size: 24px;
     font-style: italic;
-
     text-align: center;
 }
 
@@ -407,15 +382,12 @@ nav a:hover {
 /* CRÉDITOS */
 
 .credits {
-    background: var(--dourado);
-
+    background: #1565C0;
+    color: white;
     padding: 30px;
-
     text-align: center;
-
     margin-top: 35px;
 }
-
 .credits h2 {
     font-size: 30px;
 }
@@ -429,20 +401,14 @@ nav a:hover {
 /* RODAPÉ */
 
 footer {
-    background: #111;
-
-    color: #bbb;
-
+    background: #06152B;
+    color: #D6E8FA;
     text-align: center;
-
     padding: 27px 15px;
-
     font-family: Arial, sans-serif;
     font-size: 12px;
-
     margin-top: 30px;
 }
-
 /* CELULAR */
 
 @media (max-width: 850px) {
