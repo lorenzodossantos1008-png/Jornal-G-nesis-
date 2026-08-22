@@ -467,17 +467,44 @@ footer {
         font-size: 20px;
     }
 }
-    /* Animação de entrada dos elementos */
+/* ============================= */
+/* ANIMAÇÃO AO ROLAR A PÁGINA */
+/* ============================= */
+
 .animar {
     opacity: 0;
     transform: translateY(60px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition: 
+        opacity 0.8s ease,
+        transform 0.8s ease;
 }
 
+/* Elemento aparece */
 .animar.visivel {
     opacity: 1;
     transform: translateY(0);
 }
+
+
+/* ============================= */
+/* ANIMAÇÃO DOS CARDS EM SEQUÊNCIA */
+/* ============================= */
+
+.grid .animar:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.grid .animar:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.grid .animar:nth-child(3) {
+    transition-delay: 0.30s;
+}
+
+.grid .animar:nth-child(4) {
+    transition-delay: 0.45s;
+}/
 
 </style>
 </head>
@@ -798,7 +825,7 @@ footer {
         </article>
 
 
-        <article class="card">
+        <article class="card animar">
 
             <div class="tag">
                 02 • ESTUDOS
@@ -817,7 +844,7 @@ footer {
         </article>
 
 
-        <article class="card">
+        <article class="card animar">
 
             <div class="tag">
                 03 • CONCLUSÃO
@@ -1020,7 +1047,7 @@ footer {
 
     <div class="grid">
 
-        <article class="card">
+        <article class="card animar">
 
             <div class="tag">
                 CURIOSIDADE 1
