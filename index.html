@@ -467,6 +467,18 @@ footer {
         font-size: 20px;
     }
 }
+    /* Animação de entrada dos elementos */
+.animar {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Quando o elemento entra na tela */
+.animar.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
 
 </style>
 </head>
@@ -1246,6 +1258,22 @@ footer {
     </p>
 
 </footer>
+<script>
+const elementos = document.querySelectorAll('.animar');
 
+const observer = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+            entrada.target.classList.add('visivel');
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+elementos.forEach(elemento => {
+    observer.observe(elemento);
+});
+</script>
 </body>
 </html>
