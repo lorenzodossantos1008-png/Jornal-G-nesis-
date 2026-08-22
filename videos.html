@@ -133,37 +133,36 @@ nav a:hover {
         box-shadow 0.4s ease;
 }
 
-.animar.visivel {
+
+   /* ANIMAÇÃO DOS VÍDEOS */
+
+.video-card {
+    background: white;
+    border: 1px solid #C7D8EA;
+    padding: 20px;
+
+    opacity: 0;
+    transform: translateY(60px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Quando o vídeo entra na tela */
+
+.video-card.visivel {
     opacity: 1;
     transform: translateY(0);
 }
 
-.video-card:hover {
+/* Efeito do mouse */
+
+.video-card.visivel:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 12px 30px rgba(11, 31, 58, 0.20);
 }
-
-/* Atraso entre os vídeos */
-.video-card:nth-child(1) {
-    transition-delay: 0s;
-}
-
-.video-card:nth-child(2) {
-    transition-delay: 0.2s;
-}
-
-.video-card:nth-child(3) {
-    transition-delay: 0.4s;
-}
-
-.video-card:nth-child(4) {
-    transition-delay: 0.6s;
-}
-    .video-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.15);
-}
-
 .video-card h3 {
     font-size: 22px;
     margin-bottom: 12px;
@@ -238,7 +237,7 @@ footer {
     <div class="videos-grid">
 
         <!-- VÍDEO 1: História do EJA -->
-        <article class="video-card animar">
+        <article class="video-card">
             <h3>A História do EJA no Brasil</h3>
             <div class="video-container">
                 <iframe src="https://www.youtube.com/embed/Z0dlUnphk30" allowfullscreen></iframe>
@@ -247,7 +246,7 @@ footer {
         </article>
 
         <!-- VÍDEO 2: Importância e Debate -->
-        <article class="video-card animar">
+        <article class="video-card">
             <h3>Importância do EJA e o Debate Educacional</h3>
             <div class="video-container">
                 <iframe src="https://www.youtube.com/embed/t6wUiEO4IYU" allowfullscreen></iframe>
@@ -268,14 +267,14 @@ footer {
 </footer>
 
 <script>
-const elementos = document.querySelectorAll('.animar');
+const videos = document.querySelectorAll('.video-card');
 
-const observer = new IntersectionObserver((entradas) => {
+const observer = new IntersectionObserver((entries) => {
 
-    entradas.forEach(entrada => {
+    entries.forEach((entry) => {
 
-        if (entrada.isIntersecting) {
-            entrada.target.classList.add('visivel');
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visivel');
         }
 
     });
@@ -284,11 +283,10 @@ const observer = new IntersectionObserver((entradas) => {
     threshold: 0.15
 });
 
-elementos.forEach(elemento => {
-    observer.observe(elemento);
+videos.forEach((video) => {
+    observer.observe(video);
 });
 </script>
-
 </body>
 </html>
 </body>
